@@ -1,0 +1,69 @@
+/* The page of the manual: A4 at 992 × 1403 px, printed at 80%. Colours and sizes of the parts come from dist/coypu.css and web/parts.css. */
+.book { background: var(--ground); margin: 0; }
+.book .page { position: relative; width: 992px; height: 1403px; margin: 24px auto; padding: 50px 56px 64px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; gap: 24px; font-size: 14px; line-height: 1.45; }
+.page > header { display: flex; flex-direction: column; gap: 5px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+.page .m-where { font-size: 13px; color: var(--ink-soft); }
+.page h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; }
+.page .m-lead { font-size: 16px; line-height: 1.5; max-width: 76ch; }
+.page > footer { position: absolute; left: 56px; right: 56px; bottom: 28px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+.page .m-body { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.m-columns { display: grid; gap: 26px 32px; align-items: start; } .m-columns > div { min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+.page img, .page svg { max-width: 100%; }
+.page .strip { overflow: visible; } .page .strip text { font-size: 15px; } .m-specimen .wide-map text { font-size: 16px; } .m-specimen .tall { max-height: none; }
+
+.m-text { display: flex; flex-direction: column; gap: 9px; font-size: 15px; } .m-text table { font-size: 14px; }
+.page .m-text h2, .page .m-contents h2 { font-size: 18px; line-height: 1.3; font-weight: 600; }
+.page .m-text h3 { font-size: 15px; font-weight: 600; margin-top: 5px; }
+.page .m-text p, .page .m-text li { max-width: 104ch; }
+.coypu.book .page .m-text ul:not(.m-letters, .m-swatches) { list-style: disc; padding-left: 18px; } .coypu.book .page .m-text ol { list-style: decimal; padding-left: 21px; }
+.page .m-text li + li { margin-top: 5px; } .page .m-text li::marker { color: var(--ink-soft); }
+.page .m-text.two > ul { columns: 2; column-gap: 32px; } .page .m-text.two > ul li { break-inside: avoid; }
+.page b { font-weight: 600; } .page code { font-family: inherit; color: var(--ink); background: var(--sunken); border-radius: 2px; padding: 0 3px; }
+.page pre { margin: 0; font: inherit; background: var(--sunken); padding: 7px 12px; }
+.page .m-text table, .page .m-body > table { width: 100%; border-collapse: collapse; }
+.page .m-text th, .page .m-text td, .page .m-body > table th, .page .m-body > table td { text-align: left; vertical-align: top; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); }
+.page .m-text th, .page .m-body > table th { font-weight: 600; border-bottom-color: var(--ink); }
+.page .m-text td:last-child, .page .m-body > table td:last-child { padding-right: 0; }
+.page table.m-tight td { padding-top: 4px; padding-bottom: 4px; } .page table.m-tight .m-chipline i { width: 16px; height: 16px; }
+.page table.m-apps td { vertical-align: middle; padding-top: 7px; padding-bottom: 7px; } .page table.m-apps svg { display: block; }
+.page table.m-numbers td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
+
+.m-specimen { min-width: 0; container-type: inline-size; } .m-specimen .part { min-width: 0; border-top: 1px solid var(--line-strong); padding-top: 11px; display: flex; flex-direction: column; gap: 3px; }
+.m-specimen .show { margin-top: 11px; display: flex; flex-direction: column; gap: 14px; }
+.m-specimen .scroll { overflow: visible; } .m-specimen .scroll > .strip, .m-specimen .sheet, .m-specimen .scroll > .wide-map, .m-specimen .scroll .table { min-width: 0; }
+.m-specimen .three { grid-template-columns: repeat(3, 1fr); gap: 20px 24px; } .m-specimen .m-bare { border-top: 0; padding-top: 0; } .m-specimen .m-bare .show { margin-top: 0; }
+.m-picture { position: relative; line-height: 0; } .m-picture:not(.m-cut)::after, .m-crop::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-strong); } .m-picture img { width: 100%; display: block; }
+.m-picture.m-cut { overflow: hidden; aspect-ratio: 1296 / 1360; } .m-picture.m-cut img { width: 111.1%; max-width: none; margin: -18% 0 0 -5.55%; }
+.page .m-full { font-size: 12px; color: var(--ink-soft); margin-top: -20px; }
+.m-crop { position: relative; overflow: hidden; } .page .m-crop img { max-width: none; display: block; } .m-crops { display: grid; grid-template-columns: 206px 326px 263px; justify-content: space-between; gap: 8px; } .m-crops p { font-size: 13px; }
+.m-signs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 20px; } .m-signs span { display: grid; grid-template-columns: 16px 1fr; gap: 0 9px; } .m-signs svg { grid-row: 1 / 3; margin-top: 3px; }
+.m-dot { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: #B0206E; color: #FFFFFF; border: 2px solid #FFFFFF; font: 600 13px/20px var(--font-ui); text-align: center; }
+.coypu.book .page .m-legend { columns: 2; column-gap: 32px; list-style: none; padding: 0; } .m-legend li { position: relative; padding-left: 32px; break-inside: avoid; margin-bottom: 11px; counter-increment: place; }
+.m-legend li::before { content: counter(place); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: #B0206E; color: #FFFFFF; font: 600 13px/21px var(--font-ui); text-align: center; }
+
+.m-cover { min-height: 1250px; display: flex; flex-direction: column; justify-content: space-between; padding-top: 60px; }
+.m-cover h1 { font-size: 40px; } .m-cover h1 + p { margin-top: 10px; font-size: 20px; color: var(--ink-soft); } .m-cover .m-state { font-size: 14px; color: var(--ink-soft); }
+.m-family { display: flex; flex-wrap: wrap; gap: 14px 32px; font-size: 18px; } .m-family li { display: flex; align-items: center; gap: 8px; } .m-family i { width: 14px; height: 14px; border-radius: 50%; }
+.coypu.book .page .m-text ul.m-words { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 20px; font-size: 14px; } .page .m-words li + li { margin: 0; } .m-words b { display: inline-block; min-width: 124px; margin-right: 10px; }
+.m-names { display: flex; flex-wrap: wrap; gap: 22px 28px; } .m-names.wide { gap: 24px 64px; }
+.m-cover > svg { align-self: flex-start; height: auto; }
+.m-start a, .m-start b { white-space: nowrap; } .m-contents { columns: 3; column-gap: 32px; } .m-contents section { break-inside: avoid; margin-bottom: 22px; }
+.m-contents a { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-bottom: 1px solid var(--line); text-decoration: none; } .coypu.book .m-contents a { color: var(--ink); } .m-contents b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.coypu.book .page ul.m-letters { list-style: none; padding: 0; } .m-letters li { display: flex; gap: 10px; align-items: baseline; } .page .m-letters li + li { margin-top: 1px; } .m-letters b { width: 20px; font-size: 18px; color: var(--accent); }
+.m-figure { padding: 6px 0; } .m-heads { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; } .m-night { display: inline-flex; background: #14181D; border-radius: 4px; padding: 6px 12px; } .m-night.small { padding: 4px 8px; background: #1C2127; }
+.m-badges { display: grid; grid-template-columns: 1fr 300px; gap: 14px 32px; align-items: end; } .m-badges .row { flex-wrap: nowrap; gap: 8px; } .m-badges p { margin-top: 6px; color: var(--ink-soft); font-size: 13px; }
+.m-about { border: 1px solid var(--line-strong); border-radius: 4px; max-width: 620px; } .m-about .m-bar { padding: 7px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.m-about .m-inside { display: flex; gap: 28px; padding: 14px 20px; align-items: center; } .m-about .m-inside > svg { flex: none; } .m-about h3 { font-size: 22px; font-weight: 400; } .m-about .m-letters { margin: 8px 0; } .m-about .m-buttons { display: flex; justify-content: flex-end; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--line); }
+.m-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .m-theme { border: 1px solid var(--line-strong); padding: 12px; display: flex; flex-direction: column; gap: 9px; } .m-theme .row { gap: 6px; } .m-specimen a:not([href]) { text-decoration: underline; } .m-specimen .places a:not([href]) { text-decoration: none; }
+.m-theme a { color: var(--accent); text-decoration: underline; } .m-theme small { color: var(--ink-soft); font-size: 12px; } .m-theme .button { padding: 4px 8px; }
+.m-tag { display: inline-flex; gap: 6px; align-items: center; border: 1px solid; padding: 3px 7px; border-radius: 3px; } .m-tag .sign { margin: 0; } .m-tag.m-warn { background: var(--warning-soft); border-color: var(--warning); } .m-tag.m-bad { background: var(--error-soft); border-color: var(--error); }
+.m-chipline { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; } .m-chipline i { width: 20px; height: 20px; border: 1px solid var(--line-strong); flex: none; } .page .m-chipline code { background: none; padding: 0; font-size: 12.5px; }
+.m-statuses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .m-status { border: 1px solid var(--line-strong); padding: 10px; display: flex; flex-direction: column; gap: 8px; } .m-status p { border: 1px solid; border-radius: 3px; padding: 6px 9px; display: flex; gap: 7px; align-items: center; } .m-status .sign { margin: 0; } .m-status small { margin-left: auto; font-size: 12px; }
+.coypu.book .page .m-swatches { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; } .page .m-swatches li + li { margin: 0; } .m-swatches li { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; } .m-swatches .m-pair { grid-row: 1 / 3; display: flex; } .m-swatches i { width: 28px; height: 44px; } .m-swatches small { font-size: 12px; color: var(--ink-soft); }
+.page.plain { padding: 0; } .page.plain .m-cover { margin: 50px 56px 0; } .m-history { zoom: .8; } .coypu .m-history ul { list-style: disc; } .page.plain:has(.m-history) > footer span:first-child { visibility: hidden; }
+
+@media (max-width: 1000px) { .book .page { margin: 0; } }
+@page { size: A4; margin: 0; }
+@media print { .book { background: none; } .book .page { margin: 0; zoom: .8; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .book .page:last-child { break-after: auto; }
+  /* web/parts.css hides controls in print, because a report has none. Here they are what the page is about. */
+  .coypu.book .button, .coypu.book .segment { display: inline-flex; } .coypu.book .tabs, .coypu.book .ribbon, .coypu.book .status { display: flex; } .coypu.book .splitter { display: block; } }

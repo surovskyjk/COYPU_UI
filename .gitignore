@@ -1,0 +1,14 @@
+# Reference maps and other third-party material: use locally, never commit
+/references/
+/private/
+
+# Local tools
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+# Godot
+.godot/
+*.uid
+*.import

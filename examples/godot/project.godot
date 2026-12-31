@@ -1,0 +1,8 @@
+; The smallest project that can run parts.gd.
+config_version=5
+
+[application]
+config/name="COYPU parts"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>See it before you change it</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; src: url("../fonts/IBMPlexSans-Regular.ttf"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; src: url("../fonts/IBMPlexSans-SemiBold.ttf"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: italic; src: url("../fonts/IBMPlexSans-Italic.ttf"); }
+body{margin:0}
+.r[data-theme="light"]{--ground:#ECEFF2;--surface:#FFFFFF;--sunken:#F4F6F8;--hover:#E6EAEE;--ink:#17212B;--ink-soft:#4B5763;--ink-off:#7A8590;--line:#D3D9DF;--line-strong:#77838F;--accent:#1A4F9C;--fill:#1A4F9C;--soft:#E0E9F6;--warning:#A84300;--warning-soft:#FCEBDD;--error:#B3201A;--error-soft:#FBE6E4;--ok:#1C6939;--ok-soft:#E1F0E6;--on-fill:#FFFFFF;--cant-fill:#C4CDD6;--series-1:#1A4F9C;--series-2:#17212B;--series-3:#6A7681;--series-4:#6A7681;color-scheme:light}
+.r[data-theme="light"][data-accent="blue"]{--accent:#1A4F9C;--fill:#1A4F9C;--soft:#E0E9F6;--series-1:#1A4F9C}
+.r[data-theme="light"][data-accent="teal"]{--accent:#0F6067;--fill:#0F6067;--soft:#DCECED;--series-1:#0F6067}
+.r[data-theme="light"][data-accent="violet"]{--accent:#55429A;--fill:#55429A;--soft:#E9E5F5;--series-1:#55429A}
+.r[data-theme="light"][data-accent="graphite"]{--accent:#36424E;--fill:#36424E;--soft:#E1E6EA;--series-1:#36424E}
+.r[data-theme="light"][data-series="colourful"]{--series-1:#1F5FB8;--series-2:#A02878;--series-3:#1E9E68;--series-4:#5F48B8;--cant-fill:#BFE3D3}
+.r[data-theme="light"][data-series="mono"]{--series-1:#000000;--series-2:#000000;--series-3:#4D4D4D;--series-4:#4D4D4D;--cant-fill:#D9D9D9}
+.r[data-theme="paper"]{--ground:#E3DFD5;--surface:#F6F3EB;--sunken:#EEEADF;--hover:#E2DDCF;--ink:#24221C;--ink-soft:#55513F;--ink-off:#7D7865;--line:#D0CAB9;--line-strong:#7A7460;--accent:#1A4F9C;--fill:#1A4F9C;--soft:#E0E9F6;--warning:#A84300;--warning-soft:#FCEBDD;--error:#B3201A;--error-soft:#FBE6E4;--ok:#1C6939;--ok-soft:#E1F0E6;--on-fill:#FFFFFF;--cant-fill:#C4CDD6;--series-1:#1A4F9C;--series-2:#17212B;--series-3:#6A7681;--series-4:#6A7681;color-scheme:light}
+.r[data-theme="paper"][data-accent="blue"]{--accent:#1A4F9C;--fill:#1A4F9C;--soft:#E0E9F6;--series-1:#1A4F9C}
+.r[data-theme="paper"][data-accent="teal"]{--accent:#0F6067;--fill:#0F6067;--soft:#DCECED;--series-1:#0F6067}
+.r[data-theme="paper"][data-accent="violet"]{--accent:#55429A;--fill:#55429A;--soft:#E9E5F5;--series-1:#55429A}
+.r[data-theme="paper"][data-accent="graphite"]{--accent:#36424E;--fill:#36424E;--soft:#E1E6EA;--series-1:#36424E}
+.r[data-theme="paper"][data-series="colourful"]{--series-1:#1F5FB8;--series-2:#A02878;--series-3:#1E9E68;--series-4:#5F48B8;--cant-fill:#BFE3D3}
+.r[data-theme="paper"][data-series="mono"]{--series-1:#000000;--series-2:#000000;--series-3:#4D4D4D;--series-4:#4D4D4D;--cant-fill:#D9D9D9}
+.r[data-theme="dark"]{--ground:#14181D;--surface:#1C2127;--sunken:#171B20;--hover:#2A313A;--ink:#E1E6EB;--ink-soft:#A9B3BD;--ink-off:#7D8894;--line:#343C45;--line-strong:#7C8894;--accent:#8DB7F2;--fill:#2C67B8;--soft:#22354F;--warning:#F5A35C;--warning-soft:#3D2A1A;--error:#FF8F86;--error-soft:#442321;--ok:#7CCB93;--ok-soft:#1D3527;--on-fill:#FFFFFF;--cant-fill:#46515D;--series-1:#8DB7F2;--series-2:#E1E6EB;--series-3:#9AA5B0;--series-4:#9AA5B0;color-scheme:dark}
+.r[data-theme="dark"][data-accent="blue"]{--accent:#8DB7F2;--fill:#2C67B8;--soft:#22354F;--series-1:#8DB7F2}
+.r[data-theme="dark"][data-accent="teal"]{--accent:#7CC7CC;--fill:#1B7079;--soft:#1B383C;--series-1:#7CC7CC}
+.r[data-theme="dark"][data-accent="violet"]{--accent:#B9A9F0;--fill:#6A56B5;--soft:#312B4C;--series-1:#B9A9F0}
+.r[data-theme="dark"][data-accent="graphite"]{--accent:#C3CDD6;--fill:#56636F;--soft:#303A44;--series-1:#C3CDD6}
+.r[data-theme="dark"][data-series="colourful"]{--series-1:#4F8FE8;--series-2:#D65FB0;--series-3:#2E9E6B;--series-4:#8E78E0;--cant-fill:#1F5A41}
+.r[data-theme="dark"][data-series="mono"]{--series-1:#FFFFFF;--series-2:#FFFFFF;--series-3:#B5B5B5;--series-4:#B5B5B5;--cant-fill:#4A4A4A}
+.r[data-theme="contrast"]{--ground:#FFFFFF;--surface:#FFFFFF;--sunken:#FFFFFF;--hover:#E0E0E0;--ink:#000000;--ink-soft:#1F1F1F;--ink-off:#595959;--line:#5A5A5A;--line-strong:#000000;--accent:#1A4F9C;--fill:#1A4F9C;--soft:#E0E9F6;--warning:#A84300;--warning-soft:#FCEBDD;--error:#B3201A;--error-soft:#FBE6E4;--ok:#1C6939;--ok-soft:#E1F0E6;--on-fill:#FFFFFF;--cant-fill:#C4CDD6;--series-1:#1A4F9C;--series-2:#17212B;--series-3:#6A7681;--series-4:#6A7681;color-scheme:light}
+.r[data-theme="contrast"][data-accent="blue"]{--accent:#1A4F9C;--fill:#1A4F9C;--soft:#E0E9F6;--series-1:#1A4F9C}
+.r[data-theme="contrast"][data-accent="teal"]{--accent:#0F6067;--fill:#0F6067;--soft:#DCECED;--series-1:#0F6067}
+.r[data-theme="contrast"][data-accent="violet"]{--accent:#55429A;--fill:#55429A;--soft:#E9E5F5;--series-1:#55429A}
+.r[data-theme="contrast"][data-accent="graphite"]{--accent:#36424E;--fill:#36424E;--soft:#E1E6EA;--series-1:#36424E}
+.r[data-theme="contrast"][data-series="colourful"]{--series-1:#1F5FB8;--series-2:#A02878;--series-3:#1E9E68;--series-4:#5F48B8;--cant-fill:#BFE3D3}
+.r[data-theme="contrast"][data-series="mono"]{--series-1:#000000;--series-2:#000000;--series-3:#4D4D4D;--series-4:#4D4D4D;--cant-fill:#D9D9D9}
+.r{box-sizing:border-box;background:var(--ground);color:var(--ink);font:14px/1.4 'IBM Plex Sans','Segoe UI',sans-serif}
+.r *{box-sizing:border-box}
+.r button,.r input,.r select{font:inherit;color:inherit}
+.b{height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);cursor:pointer;white-space:nowrap}
+.b:hover,.rb:hover{background:var(--hover)}
+.r .bp{background:var(--fill);border-color:var(--fill);color:var(--on-fill);font-weight:600}
+.r .bp:hover{background:var(--fill);filter:brightness(1.12)}
+.rb{min-width:58px;height:54px;padding:4px 8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:13px;white-space:nowrap}
+.r .rb[aria-pressed="true"]{background:var(--soft);border-color:var(--accent)}
+.tab{height:42px;padding:3px 12px 0;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;color:var(--ink-soft)}
+.r .tab{color:var(--ink-soft)}
+.r .tab[aria-current]{border-bottom-color:var(--accent);color:var(--ink);font-weight:600}
+.f{height:32px;padding:0 9px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);min-width:0}
+.sg{display:flex;padding-left:1px}
+.sg button{height:28px;flex:1 1 auto;padding:0 8px;margin-left:-1px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-size:13px;white-space:nowrap}
+.r .sg button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600;position:relative}
+.n{color:var(--ink-soft);font-size:13px}
+.h{margin:0;font-size:14px;font-weight:600}
+.pt{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.pt th{text-align:left;font-weight:400;padding:5px 0;border-bottom:1px solid var(--line)}
+.pt td{padding:5px 0;border-bottom:1px solid var(--line)}
+.pt .s{font-style:italic;color:var(--ink-soft)}.pt .v{text-align:right;font-weight:600}.pt .u{padding-left:6px;color:var(--ink-soft);font-size:13px}
+.r :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.r a{color:var(--accent)}
+.km{-webkit-appearance:none;appearance:none;background:transparent;margin:0;cursor:ew-resize}
+.km::-webkit-slider-runnable-track{height:100%;background:transparent}
+.km::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%;background:transparent}
+.km::-moz-range-thumb{width:1px;height:100%;border:0;background:transparent}
+.km:focus{outline:none}
+.km:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.wk[data-off="no"] .wr,.wk[data-ap="no"] .st,.wk[data-ap="no"] .un,.wk[data-ch="no"] .go,.wk[data-ch="no"] .old{display:none!important}
+.wk[data-ch="yes"] .no,.wk[data-ap="yes"] .no{display:none!important}
+</style>
+</head>
+<body>
+<div class="r" data-theme="light" style="background: var(--surface); padding: 48px clamp(20px,5vw,72px) 64px; font-size: 15px; min-height: 100vh"><div style="max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+
+<div data-off="no" data-ch="yes" data-ap="no" class="wk" style="border: 1px solid var(--line-strong); display: flex; flex-wrap: wrap">
+<div style="flex: 999 1 640px; min-width: 0; border-right: 1px solid var(--line-strong); display: flex; flex-direction: column"><div style="overflow-x: auto"><svg role="img" aria-label="Oblouk před změnou a po změně" viewBox="0 0 800 290" width="100%" style="display: block; min-width: 640px">
+<path d="M400 36L-45.0 216.0M400 36L845.0 216.0" style="stroke: var(--line-strong)" stroke-dasharray="2 4" fill="none"/>
+<path d="M200 137.6A800.8 800.8 0 0 1 600 137.6" fill="none" style="stroke: var(--line-strong)" stroke-width="1.5" stroke-dasharray="14 4 2 4"/><text x="376" y="162.1" text-anchor="end" font-size="13" style="fill: var(--ink-soft)">hranice pozemku dráhy</text>
+<path class="old" d="M-45.0 215.8L100.0 157.2A800.8 800.8 0 0 1 700.0 157.2L845.0 215.8" fill="none" style="stroke: var(--ink-soft)" stroke-width="2" stroke-dasharray="8 5"/><path d="M-45.0 215.8L53.9 175.8A924.0 924.0 0 0 1 746.1 175.8L845.0 215.8" fill="none" style="stroke: var(--accent)" stroke-width="3.5"/>
+<circle cx="53.9" cy="175.8" r="5" style="fill: var(--surface); stroke: var(--accent)" stroke-width="2"/><circle cx="746.1" cy="175.8" r="5" style="fill: var(--surface); stroke: var(--accent)" stroke-width="2"/><circle cx="400" cy="108.6" r="7" style="fill: var(--accent); stroke: var(--surface)" stroke-width="2"/>
+<g transform="translate(420 152.1)"><rect width="236" height="58" rx="3" style="fill: var(--surface); stroke: var(--line-strong)"/><text x="12" y="24" font-size="15" style="fill: var(--ink)"><tspan font-style="italic">R</tspan> <tspan font-weight="600">420</tspan> m<tspan dx="14" font-style="italic">V</tspan> <tspan font-weight="600">90</tspan> km/h</text><text x="12" y="46" font-size="13.5" style="fill: var(--ink-soft)">posun osy 4,4 m</text></g></svg></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 16px; border-top: 1px solid var(--line)"><label style="display: flex; align-items: center; gap: 10px; flex: 1 1 260px">Poloměr<input type="range" min="300" max="600" step="1" value="420" style="flex: 1; accent-color: var(--fill)"></label><label style="display: flex; align-items: center; gap: 8px"><i style="color: var(--ink-soft)">R</i><input class="f" type="text" value="420" aria-label="Poloměr v metrech, lze zadat i výpočet" style="width: 104px; text-align: right; font-weight: 600"><span class="n">m</span></label></div></div>
+<aside style="flex: 1 1 320px; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Náhled změny, prvek 15</h2>
+<table class="pt" aria-label="Před změnou a po změně"><thead><tr><th scope="col" style="width: 40%" class="n">Veličina</th><th scope="col" style="width: 28%; text-align: right" class="n">Teď</th><th scope="col" style="width: 32%; text-align: right" class="n">Po změně</th></tr></thead><tbody><tr><th scope="row">Poloměr [m]</th><td style="text-align: right">364</td><td class="v">420</td></tr><tr><th scope="row">V150 [km/h]</th><td style="text-align: right">85</td><td class="v">90</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; align-items: baseline; gap: 6px"><span style="flex: 1">Převýšení</span><i style="color: var(--ink-soft)">D</i><b style="font-weight: 600; font-size: 16px">100</b><span class="n">z 150 mm</span></div><svg aria-hidden="true" width="100%" height="14" viewBox="0 0 200 14" preserveAspectRatio="none" style="display: block"><rect y="3" width="200" height="8" style="fill: var(--hover)"/><rect y="3" width="100" height="8" style="fill: var(--ink-soft)"/><path d="M150 0V14" vector-effect="non-scaling-stroke" style="stroke: var(--ink); stroke-width: 2"/></svg></div><div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; align-items: baseline; gap: 6px"><span style="flex: 1">Nedostatek</span><i style="color: var(--ink-soft)">I</i><b style="font-weight: 600; font-size: 16px">128</b><span class="n">z 150 mm</span></div><svg aria-hidden="true" width="100%" height="14" viewBox="0 0 200 14" preserveAspectRatio="none" style="display: block"><rect y="3" width="200" height="8" style="fill: var(--hover)"/><rect y="3" width="128" height="8" style="fill: var(--ink-soft)"/><path d="M150 0V14" vector-effect="non-scaling-stroke" style="stroke: var(--ink); stroke-width: 2"/></svg></div>
+<p class="wr" style="margin: 0; display: flex; gap: 8px; border: 1px solid var(--warning); background: var(--warning-soft); border-radius: 3px; padding: 9px 11px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; color: var(--warning)"><path fill="currentColor" fill-rule="evenodd" d="M8 1L15.5 14.75H.5ZM8.88 5.75H7.12V10H8.88ZM8.88 11.5H7.12V13H8.88Z"/></svg><span>Osa se posune o 4,4 m, pozemek končí v 6,0 m.</span></p>
+<p class="st" style="margin: 0; padding: 9px 11px; border: 1px dashed var(--line-strong); border-radius: 3px; display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 2px; color: var(--ink)"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 9.7A5.6 5.6 0 1 1 12.7 5.4M13 1.8V5.4H9.4"/></svg><span><span style="color: var(--ink-soft)">Jízdní doba 19:19 min:s</span><br>Neaktuální. Platí pro R 364 m.</span></p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="b bp go">Použít změnu</button><button type="button" class="b go">Zrušit</button><button type="button" class="b un"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10H9"/></svg>Zpět na R 364 m</button><span class="no n" style="padding: 6px 0">Zatím žádná změna.</span></div></aside></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px">
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">One field finds everything</h2><div style="border: 1px solid var(--line-strong); border-radius: 3px"><div style="display: flex; align-items: center; height: 38px; padding: 0 12px; border-bottom: 1px solid var(--line); font-size: 15px">přev<span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ink)"></span></div><ul style="list-style: none; margin: 0; padding: 0 0 6px"><li class="n" style="padding: 8px 12px 3px">Příkazy</li><li style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; background: var(--soft)"><span style="flex: 1">Návrh <b style="font-weight: 600">přev</b>ýšení…</span><span class="n">Geometrie</span></li><li style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; "><span style="flex: 1">Zobrazit řádek <b style="font-weight: 600">Přev</b>ýšení</span><span class="n">Zobrazení</span></li><li class="n" style="padding: 8px 12px 3px">Akademie</li><li style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; "><span style="flex: 1"><b style="font-weight: 600">Přev</b>ýšení a jeho nedostatek</span><span class="n">článek</span></li></ul></div><p style="margin: 0; color: var(--ink-soft); font-size: 15px">It also takes a station or a kilometre. The right side says where the command lives, so people learn the place.</p></section>
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Not available, and why</h2><ul style="list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-strong); border-radius: 3px"><li style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; "><span style="flex: 1">Uložit projekt</span><span class="n">Ctrl S</span></li><li style="padding: 8px 12px; border-top: 1px solid var(--line)"><span style="color: var(--ink-soft)">Exportovat report…</span><br><span class="n">Nejdřív spočítejte jízdu.</span></li><li style="padding: 8px 12px; border-top: 1px solid var(--line)"><span style="color: var(--ink-soft)">Porovnat varianty…</span><br><span class="n">Projekt má jen jednu variantu.</span></li></ul><p style="margin: 0; color: var(--ink-soft); font-size: 15px">Nothing disappears from its place. A student learns what comes first, and a professional does not have to search.</p></section>
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Out of date is not wrong</h2><div style="border: 1px dashed var(--line-strong); border-radius: 3px; padding: 12px 14px; display: flex; gap: 9px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 2px; color: var(--ink)"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 9.7A5.6 5.6 0 1 1 12.7 5.4M13 1.8V5.4H9.4"/></svg><div style="flex: 1; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1">Jízdní doba</span><span style="font-size: 20px; color: var(--ink-soft)">19:19</span><span class="n">min:s</span></div><span>Neaktuální. Po výpočtu se změnil prvek 15.</span><button type="button" class="b" style="align-self: flex-start">Spočítat znovu</button></div></div><p style="margin: 0; color: var(--ink-soft); font-size: 15px">The old number stays for comparison: thinner, grey, with a dashed edge and a circular arrow in place of a colour. Orange is kept for real warnings. Reports cannot be exported with it.</p></section>
+</div>
+<p style="margin: 0; max-width: 860px; color: var(--ink-soft)">The curve is number 15 of line 092, drawn without transitions. Speed uses 11.8 <i>V</i>² / <i>R</i> = <i>D</i> + <i>I</i>, with <i>D</i> 100 mm and <i>I</i> up to 150&nbsp;mm, rounded down to 5 km/h. The land boundary is made up for this example.</p></div></div>
+</body>
+</html>

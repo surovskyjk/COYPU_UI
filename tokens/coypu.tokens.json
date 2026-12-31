@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "comment": "Single source of values for every COYPU app. Edit here, then run: python tokens/build.py",
+  "font": {
+    "ui": "IBM Plex Sans",
+    "fallback": ["Segoe UI", "Noto Sans", "sans-serif"],
+    "weightText": 400, "weightStrong": 600
+  },
+  "sizePx": { "note": 12, "label": 13, "text": 14, "read": 16, "value": 15, "title": 16, "heading": 20, "display": 28 },
+  "space": [2, 4, 8, 12, 16, 24, 32, 48],
+  "radius": { "control": 3, "panel": 3, "floating": 4 },
+  "control": { "compact": 28, "normal": 32, "touch": 44, "icon": 20, "iconStroke": 1.75 },
+  "motionMs": { "fast": 100, "max": 150 },
+  "vr": { "textDeg": 1.2, "noteDeg": 1.0, "targetDeg": 2.5, "readM": 0.5, "roomM": 1.0 },
+  "themes": {
+    "light": {
+      "ground": "#ECEFF2", "surface": "#FFFFFF", "sunken": "#F4F6F8", "hover": "#E6EAEE",
+      "ink": "#17212B", "inkSoft": "#4B5763", "inkOff": "#7A8590",
+      "line": "#D3D9DF", "lineStrong": "#77838F",
+      "gridMinor": "#E6EBEF", "gridMajor": "#C8D1DA"
+    },
+    "paper": {
+      "ground": "#E3DFD5", "surface": "#F6F3EB", "sunken": "#EEEADF", "hover": "#E2DDCF",
+      "ink": "#24221C", "inkSoft": "#55513F", "inkOff": "#7D7865",
+      "line": "#D0CAB9", "lineStrong": "#7A7460",
+      "gridMinor": "#E6E1D4", "gridMajor": "#C2BAA6"
+    },
+    "dark": {
+      "ground": "#14181D", "surface": "#1C2127", "sunken": "#171B20", "hover": "#2A313A",
+      "ink": "#E1E6EB", "inkSoft": "#A9B3BD", "inkOff": "#7D8894",
+      "line": "#343C45", "lineStrong": "#7C8894",
+      "gridMinor": "#262D35", "gridMajor": "#3F4954"
+    },
+    "contrast": {
+      "ground": "#FFFFFF", "surface": "#FFFFFF", "sunken": "#EDEDED", "hover": "#E0E0E0",
+      "ink": "#000000", "inkSoft": "#1F1F1F", "inkOff": "#595959",
+      "line": "#5A5A5A", "lineStrong": "#000000",
+      "gridMinor": "#D6D6D6", "gridMajor": "#8A8A8A"
+    }
+  },
+  "accents": {
+    "blue":     { "light": { "accent": "#1A4F9C", "fill": "#1A4F9C", "soft": "#E0E9F6" }, "dark": { "accent": "#8DB7F2", "fill": "#2C67B8", "soft": "#22354F" } },
+    "teal":     { "light": { "accent": "#0F6067", "fill": "#0F6067", "soft": "#DCECED" }, "dark": { "accent": "#7CC7CC", "fill": "#1B7079", "soft": "#1B383C" } },
+    "violet":   { "light": { "accent": "#55429A", "fill": "#55429A", "soft": "#E9E5F5" }, "dark": { "accent": "#B9A9F0", "fill": "#6A56B5", "soft": "#312B4C" } },
+    "graphite": { "light": { "accent": "#36424E", "fill": "#36424E", "soft": "#E1E6EA" }, "dark": { "accent": "#C3CDD6", "fill": "#56636F", "soft": "#303A44" } }
+  },
+  "status": {
+    "comment": "Locked. No theme, accent or palette may change or reuse these.",
+    "light": { "warning": "#A84300", "warningSoft": "#FCEBDD", "error": "#B3201A", "errorSoft": "#FBE6E4", "ok": "#1C6939", "okSoft": "#E1F0E6" },
+    "dark":  { "warning": "#F5A35C", "warningSoft": "#3D2A1A", "error": "#FF8F86", "errorSoft": "#442321", "ok": "#7CCB93", "okSoft": "#1D3527" }
+  },
+  "onFill": "#FFFFFF",
+  "series": {
+    "comment": "Order is fixed. Every series also differs in form: its own dash, a thinner line, or a filled area. Colour is never the only difference. An area is drawn with an edge in the third colour.",
+    "calm":     { "light": ["#1A4F9C", "#17212B", "#6A7681", "#6A7681"], "dark": ["#8DB7F2", "#E1E6EB", "#9AA5B0", "#9AA5B0"] },
+    "colourful": { "light": ["#1F5FB8", "#A02878", "#1E9E68", "#5F48B8"], "dark": ["#4F8FE8", "#D65FB0", "#2E9E6B", "#8E78E0"] },
+    "mono":     { "light": ["#000000", "#000000", "#4D4D4D", "#4D4D4D"], "dark": ["#FFFFFF", "#FFFFFF", "#B5B5B5", "#B5B5B5"] },
+    "area": {
+      "calm": { "light": "#C4CDD6", "dark": "#46515D" },
+      "colourful": { "light": "#BFE3D3", "dark": "#1F5A41" },
+      "mono": { "light": "#D9D9D9", "dark": "#4A4A4A" }
+    },
+    "dash": [[], [8, 4], [2, 3], [10, 3, 2, 3]]
+  }
+}
