@@ -15,6 +15,7 @@ ICONS = {
     "calculate": '<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
     "open": '<path d="M3 19V5h6l2 2h8v3"/><path d="M3 19l3-9h16l-3 9z"/>',
     "save": '<path d="M4 4h12l4 4v12H4z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/>',
+    "save-as": '<path d="M20 9V8l-4-4H4v16h5"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h4"/><path d="M12.2 21l.8-3.1 5.4-5.4 2.3 2.3-5.4 5.4z"/>',
     "import": '<path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 15v5h16v-5"/>',
     "export": '<path d="M12 14V3"/><path d="M8 7l4-4 4 4"/><path d="M4 15v5h16v-5"/>',
     "print": '<path d="M7 9V3h10v6"/><path d="M7 17H3V9h18v8h-4"/><path d="M7 14h10v7H7z"/>',

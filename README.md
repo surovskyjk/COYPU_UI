@@ -15,7 +15,7 @@ Each app is converted in its own series of pull requests. Start with [docs/hando
 | `logo/` | The logo manual and all SVG files. Start with [logo/README.md](logo/README.md). |
 | `fonts/` | IBM Plex Sans, original files, SIL Open Font License. |
 | `web/` | [parts.html](web/parts.html): every part of the interface in every state. Open it in a browser and switch theme, accent, chart colours and size. `parts.css` holds the styles. |
-| `icons/` | 55 line icons and, in `signs/`, 8 signs of a state as SVG, drawn by `build.py`. |
+| `icons/` | 56 line icons and, in `signs/`, 8 signs of a state as SVG, drawn by `build.py`. |
 | `design/` | Pictures of the screens, the parts and the logo, and the screens as plain HTML, to measure sizes in a browser. For code copy the parts from `web/`. If a screen and a part differ, the part is right. [History.png](design/History.png) shows how COYPU got its look. |
 | `docs/` | Principles, habits, language, sources, handoff, and the pages of the apps. |
 | `examples/` | `qt_parts.py` shows all Qt widgets in one window, `godot/` the main controls in Godot. |

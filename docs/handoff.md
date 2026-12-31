@@ -183,6 +183,8 @@ An SVG from `icons/` takes the colour of the text around it. Qt and Godot do not
 
 A new icon has a 24 px grid, a 1.75 px line with round ends, and at least 2 px of free space around it. Add it to `icons/build.py`, so that all apps get it.
 
+`save` writes the open file. `save-as`, the same disk with a pencil, asks for a new name or place. The command is "Uložit jako…", "Save as…", "Speichern unter…", with an ellipsis because a window opens. Do not use `save`, `copy` or `export` for it: `export` is for another format.
+
 ## Signs of a state
 
 They are in `icons/signs/`, on a grid of 16 px, and each has one colour.
