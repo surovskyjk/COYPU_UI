@@ -52,8 +52,7 @@ For a model without usable coordinates. Two pairs of points give its shift and r
 ## Rules for layers
 
 - A rule is one sentence: when the layer, class, name or property fits, then this happens. The table shows it that way, not as a row of empty fields. The fields open beside the table, for the selected rule.
-- **Not decided yet: which rule wins when two fit.** The picture shows the later one, Cadastre 0.7.0 uses the first one. Do not change an app until the maintainer has decided.
-- One sentence above the table says which rule wins. The order is the meaning, so the table cannot be sorted. Rows move by dragging, or with Alt and an arrow.
+- **When two rules fit, the upper one wins, for each setting separately.** Exceptions stand above general rules. One sentence above the table says so. The order is the meaning, so the table cannot be sorted. Rows move by dragging, or with Alt and an arrow.
 - Every rule says how many objects it decided. A rule with 0 stays, and the 0 is grey.
 - A choice made by hand in the tree wins over every rule, and the tree says "ručně".
 - **Before and after:** a change of rules first shows how many objects and parcels it changes. It applies only with "Použít pravidla".

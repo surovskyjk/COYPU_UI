@@ -6,7 +6,6 @@
 - [ ] About window in every app, with COYPU spelled out.
 - [ ] Launcher: choose what stands at the start, the last project or a railway map.
 - [ ] Try the Godot theme inside COYPU Builder.
-- [ ] Rules for layers: once it is decided whether the first or the later rule wins when two fit, correct `docs/models.md`, `docs/apps/cadastre.md` and the part.
 - [ ] Cadastre: approve the screen drawn for version 0.7.0, or send it back.
 - [ ] Try the size of the first window of every app on Windows at 125%, 150% and 200%.
 - [ ] Have the German terms checked by a native speaker.
