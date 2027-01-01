@@ -13,6 +13,7 @@ Patterns for apps that take objects from drawings and IFC models: a tree of sour
 - An IFC class has its name in the language of the user first and the class in grey behind it: "Zemní těleso IfcEarthworksFill". A coordinator looks for the second one.
 - What is left out stays in the tree with its reason: terrain, cadastral map, title sheet.
 - Long branches load by 200 and say so: "Další, 200 z 1 240". Searching goes through everything, not only through what is loaded.
+- In a narrow panel the tree keeps the name, what is counted and the area. A fault stands under the name. The result and what decided it are in the panel of the selected object.
 - Keyboard: arrows up and down move, right opens, left closes or goes to the parent, Space counts or leaves out, Enter shows the object in the map and its properties on the right.
 
 ## External references
@@ -50,10 +51,11 @@ For a model without usable coordinates. Two pairs of points give its shift and r
 
 ## Rules for layers
 
-- A rule is one sentence: when the layer, class, name or property fits, then this happens. The table shows it that way, not as a row of empty fields. The fields open on the right, for the selected rule.
-- **Rules are read from the top, and for each setting the first one that fits decides.** This sentence stands above the table. The order is the meaning, so the table cannot be sorted. Rows move by dragging, or with Alt and an arrow.
+- A rule is one sentence: when the layer, class, name or property fits, then this happens. The table shows it that way, not as a row of empty fields. The fields open beside the table, for the selected rule.
+- **Not decided yet: which rule wins when two fit.** The picture shows the later one, Cadastre 0.7.0 uses the first one. Do not change an app until the maintainer has decided.
+- One sentence above the table says which rule wins. The order is the meaning, so the table cannot be sorted. Rows move by dragging, or with Alt and an arrow.
 - Every rule says how many objects it decided. A rule with 0 stays, and the 0 is grey.
-- A choice in the tree is stronger than a rule, and the tree says "ručně".
+- A choice made by hand in the tree wins over every rule, and the tree says "ručně".
 - **Before and after:** a change of rules first shows how many objects and parcels it changes. It applies only with "Použít pravidla".
 - A zone around an object never appears on its own. Its width comes from a rule, and the source of the width stands beside it.
 
