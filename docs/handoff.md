@@ -5,7 +5,7 @@ One series of pull requests for each app. Suggested order: COYPU Speed, Feeder, 
 ## Read first
 
 1. [principles.md](principles.md): what must be the same and what is free.
-2. The page of the app in `docs/apps/`: findings and the plan. Speed, Builder and Launcher have their own, Feeder, Karto, Designer and Cadastre are together in `other.md`.
+2. The page of the app in `docs/apps/`: findings and the plan. Speed, Builder, Launcher and Cadastre have their own, Feeder, Karto and Designer are together in `other.md`. An app that links drawings or models also reads [models.md](models.md).
 3. `web/parts.html`: every part in every state, with its rule. If a part is there, use it and do not draw a new one.
 4. `design/<screen>.png`: a proposal of the screen, where there is one. It shows the intent. Real content and real commands win over the picture.
 5. [language.md](language.md).
@@ -44,10 +44,35 @@ These rules are the same in every app and every toolkit. `web/parts.html` shows 
 - All four themes, four accents and three chart palettes work, and a warning is visible in each of them.
 - Main work can be finished from the keyboard, with visible focus.
 - Nothing is cut off at 1280 × 720, at 200% scaling and in German.
+- The first window fits the usable area of the screen, see [the first window](#the-first-window).
 - The About window spells out COYPU and names the licences, see [the picture](../design/Logo.png).
 - Existing tests pass, calculated results are unchanged, and files from older versions open.
 - Pictures before and after are in the pull request, in light and dark.
 - Anything the system lacks or gets wrong is written into this repository, not only into the app.
+
+## The first window
+
+The size that an app asks for is a wish. When it starts, the whole window with its title bar and edges must fit the usable area of the screen on which it opens. If the wish is larger, the window gets smaller. It is never pushed under the taskbar, and its title bar is always within reach.
+
+On a screen of 1920 × 1080 with the taskbar of Windows 11, which is 48 px high:
+
+| Scaling | Whole screen | Usable area | Left inside the window |
+|---|---|---|---|
+| 100% | 1920 × 1080 | 1920 × 1032 | about 1000 px high |
+| 125% | 1536 × 864 | 1536 × 816 | about 784 px high |
+| 150% | 1280 × 720 | 1280 × 672 | about 640 px high |
+| 200% | 960 × 540 | 960 × 492 | about 460 px high |
+
+- All sizes are in the pixels of the interface. The title bar takes about 32 px.
+- The smallest size of the window follows the same rule, because the system enforces it. 900 × 440 fits every row of the table. What does not fit into it scrolls inside its panel.
+- A size remembered from the last time is checked again, because the screen may have changed.
+
+| Toolkit | How |
+|---|---|
+| Qt | `fit_first_window()` in `examples/qt_parts.py`, called before `show()`. A layout has a smallest size of its own, and Qt does not go below it: put tall panels into a `QScrollArea`. |
+| Tauri | `"preventOverflow": true` beside `width` and `height` in `tauri.conf.json`. It counts the taskbar and the title bar. With `{ "width": 32, "height": 64 }` in its place some space stays around the window, in pixels of the screen. Launcher does this. Set `minWidth` and `minHeight` to 900 and 440 at most. |
+| Godot | `DisplayServer.screen_get_usable_rect()` is the usable area. `window_get_size_with_decorations()` minus `window_get_size()` is the title bar with the edges. Both are in pixels of the screen. |
+| Web | The browser has the window. Only the page must work at these sizes. |
 
 ## Files by toolkit
 
@@ -127,11 +152,12 @@ In print `parts.css` hides buttons, tabs, the ribbon and the status bar. What mu
 | Tabs, ribbon | `tabs`, `ribbon` with buttons `tool` and `tool main` |
 | Workflow | `steps`, the current one with `aria-current="step"` |
 | Side menu, layers | `places`, 208 px wide, and `tree` |
+| Linked models | `table sources` with `node`, `--level` and `tick`. `references`, `place`, `table rules` with `order` and `when` |
 | List with actions | `rows`, in each `li` the logo or an icon, `grow` with the name, `state` and a button |
-| Panel, window | `panel` or `window` around `<header>` and `body`. A window has also a `<footer>`. `splitter` between two panels |
+| Panel, window | `panel` or `window` around `<header>` and `body`. A window has also a `<footer>`. `splitter` between panels |
 | Message, things to check | `message` with `warning`, `error` or `ok`, and `issues` |
 | Out of date, empty | `outdated` around the result, `table outdated` for a whole table. `empty` |
-| Menu, command field, tooltip | `menu`, `command`, `tip` |
+| Menu, command, tooltip | `menu`, `command`, `tip` |
 | Status bar, progress | `status`, `progress` |
 | Icon, sign of a state | `<svg class="icon">`, `<svg class="sign">` |
 | Strip, sheet, chart | `strip` with `cursor` and `grip`. `sheet` with `live`. `series` with `one` to `four`, `area`, `thin` or `limit` |
@@ -197,4 +223,4 @@ They are in `icons/signs/`, on a grid of 16 px, and each has one colour.
 
 ## Tested so far
 
-The Qt theme in rendered windows, the CSS in all combinations of theme and accent, the tooltip of a disabled button in Qt, the Rust file by compiling it, and the Godot theme in Godot 4.4 on Linux in all four themes. **Nothing has been tried inside a real app, in a VR headset or by people outside the project yet.**
+The Qt theme in rendered windows, `fit_first_window()` on a simulated screen but not on Windows, the CSS in all combinations of theme and accent, the tooltip of a disabled button in Qt, the Rust file by compiling it, and the Godot theme in Godot 4.4 on Linux in all four themes. **Nothing has been tried inside a real app, in a VR headset or by people outside the project yet.**

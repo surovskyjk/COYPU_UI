@@ -8,7 +8,7 @@ import operator
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, QRectF, QSize, Qt
+from PySide6.QtCore import QByteArray, QPoint, QRect, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFontDatabase, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QFormLayout, QFrame, QGridLayout, QHBoxLayout, QHeaderView,
@@ -179,6 +179,18 @@ def section(title, *widgets):
         column.addWidget(w)
     column.addStretch()
     return box
+
+
+def fit_first_window(window, width, height):
+    """Opens a window in the size that the app asks for, or smaller where the screen has less room. Call it before show()."""
+    window.winId()  # the system makes the window, so its title bar and edges are known before it is shown
+    frame = window.windowHandle().frameMargins()
+    room = window.screen().availableGeometry().marginsRemoved(frame)  # without the taskbar and without the frame
+    size = QSize(width, height).boundedTo(room.size())
+    window.setMinimumSize(window.minimumSize().boundedTo(size))
+    window.resize(size)
+    corner = room.center() - QRect(QPoint(0, 0), size).center()
+    window.move(corner - QPoint(frame.left(), frame.top()))  # move() counts with the frame
 
 
 def window(t):
@@ -400,6 +412,8 @@ if __name__ == "__main__":
     app.setPalette(palette(t))
     app.setStyleSheet(style_sheet(t))
     w = window(t)
+    if len(sys.argv) <= 3:  # a picture keeps its full size
+        fit_first_window(w, w.width(), w.height())
     w.show()
     if len(sys.argv) > 3:
         app.processEvents()

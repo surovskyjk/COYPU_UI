@@ -48,7 +48,7 @@
 .m-names { display: flex; flex-wrap: wrap; gap: 22px 28px; } .m-names.wide { gap: 24px 64px; }
 .m-cover > svg { align-self: flex-start; height: auto; }
 .m-start a, .m-start b { white-space: nowrap; } .m-contents { columns: 3; column-gap: 32px; } .m-contents section { break-inside: avoid; margin-bottom: 22px; }
-.m-contents a { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-bottom: 1px solid var(--line); text-decoration: none; } .coypu.book .m-contents a { color: var(--ink); } .m-contents b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.m-contents a { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border-bottom: 1px solid var(--line); text-decoration: none; } .coypu.book .m-contents a { color: var(--ink); } .m-contents b { font-weight: 400; font-variant-numeric: tabular-nums; }
 .coypu.book .page ul.m-letters { list-style: none; padding: 0; } .m-letters li { display: flex; gap: 10px; align-items: baseline; } .page .m-letters li + li { margin-top: 1px; } .m-letters b { width: 20px; font-size: 18px; color: var(--accent); }
 .m-figure { padding: 6px 0; } .m-heads { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; } .m-night { display: inline-flex; background: #14181D; border-radius: 4px; padding: 6px 12px; } .m-night.small { padding: 4px 8px; background: #1C2127; }
 .m-badges { display: grid; grid-template-columns: 1fr 300px; gap: 14px 32px; align-items: end; } .m-badges .row { flex-wrap: nowrap; gap: 8px; } .m-badges p { margin-top: 6px; color: var(--ink-soft); font-size: 13px; }
