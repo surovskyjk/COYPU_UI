@@ -38,6 +38,7 @@ Window layout, panel sizes, which commands stand in the ribbon, file and class s
 - One window deep. No window opens from a window, only the choice of a file. Long lists have a search field.
 - A dialog only when a decision is needed. Work never stops for information.
 - Design each part for these states: empty, working, out of date, refused, failed.
+- **The first window fits the screen.** With its title bar and edges it is never larger than the usable area, which is the screen without the taskbar. Nor is its smallest size, because the system would enforce it. Test at 1920 × 1080 with 125% scaling, a common laptop: 1536 × 816 px are left for the whole window.
 - Test at 1280 × 720 and at 200% scaling. Nothing may be cut off, and ribbons may not scroll sideways.
 - Everything works from the keyboard, and the focus is always visible. Targets are 24 px at least on the desktop and 44 px on touch.
 - Motion only shows what changed: 150 ms at most, none with reduced motion.

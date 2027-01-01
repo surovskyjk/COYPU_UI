@@ -23,7 +23,7 @@ What makes software look machine-made or harder to trust, and what good professi
 | Movement for its own sake | A button that jumps is harder to hit, and motion pulls the eye off the drawing | Motion only shows what changed |
 | Legends and tooltips over the data | The curve you need is under the box that explains it | Names, line samples and live values beside the chart |
 | Only the happy case is drawn | Real work is half-finished, out of date or wrong most of the time | Every part has all its states |
-| Content cut off at common sizes | For a beginner a hidden command does not exist | Tested at 1280 × 720 and at 200% |
+| Content cut off at common sizes | For a beginner a hidden command does not exist | Tested at 1280 × 720 and at 200%, and the first window fits the screen |
 
 ## Habits to keep
 

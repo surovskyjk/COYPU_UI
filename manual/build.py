@@ -21,7 +21,7 @@ APPS = (("speed", "Speed", "Převýšení, rychlost a jízdní doba", "Cant, spe
         ("feeder", "Feeder", "OpenStreetMap na osu koleje", "From OpenStreetMap to a track axis", "Python, Qt", "Logo and shared parts"),
         ("karto", "Karto", "Mapy jízdních dob", "Maps of running times", "Web", "Logo and shared parts"),
         ("builder", "Builder", "3D model, výkresy a IFC", "3D model, drawings and IFC", "Godot", "Drawn, desktop and VR"),
-        ("cadastre", "Cadastre", "Dotčené pozemky a zábory", "Affected plots and land take", "Rust, web", "Logo and shared parts"),
+        ("cadastre", "Cadastre", "Dotčené pozemky a zábory", "Affected plots and land take", "Rust, web", "Drawn as a proposal"),
         ("designer", "Designer", "Železniční spodek", "Railway substructure", "Rust", "Logo and shared parts"),
         ("launcher", "Launcher", "Instalace, projekty a návody", "Installing, projects and guides", "Tauri, web", "Drawn as a proposal"))
 
@@ -47,10 +47,11 @@ def inline(text):
 def to_page(m):
     """A link to a file of this repository becomes a page of the manual, or only its name."""
     title = {"research.md": "Sources", "principles.md": "The signature", "language.md": "Language", "handoff.md": "Converting an app", "habits.md": "Habits to avoid",
-             "History.png": "How COYPU got its look", "Logo.png": "Colours of the apps", "#properties-of-qt-widgets": "Setting up Qt"}.get(m[2].split("/")[-1])
+             "History.png": "How COYPU got its look", "Logo.png": "Colours of the apps", "#properties-of-qt-widgets": "Setting up Qt",
+             "#the-first-window": "The first window", "models.md": "Linked drawings and models"}.get(m[2].split("/")[-1])
     if not title:
         return m[1]
-    return f'<a href="#p@{title}@">{"page @" + title + "@" if m[1].endswith(".md") or m[2].startswith("#") or m[2].endswith("Logo.png") else m[1]}</a>'
+    return f'<a href="#p@{title}@">{"page @" + title + "@" if m[1].endswith(".md") or m[2].startswith("#properties") or m[2].endswith("Logo.png") else m[1]}</a>'
 
 
 def cells(line):
@@ -369,6 +370,14 @@ def part_pages():
          part("Table"), part("Panel and properties"))
     page("Parts", "Places, layers and lists", "The ways to move in an app without a ribbon, in a large model, and in a list of things to open.",
          part("Places and layers"), part("List with actions"))
+    page("Parts", "Linked drawings and models", "For an app that takes objects from drawings and IFC models. What is counted, what decided it, and which file is missing. The example is the sample project of COYPU Cadastre 0.7.0.",
+         part("Tree of sources"), doc("docs/models.md", "Tree of sources", title="How the tree works").replace('class="m-text"', 'class="m-text two"'))
+    page("Parts", "Files and placement", "Where the files behind a source are, and where a model without coordinates belongs.",
+         columns(part("External references"), part("Placement by two points")), doc("docs/models.md", "External references", title="States of a file", drop=("Every file behind",)))
+    page("Parts", "Rules for layers", "How hundreds of layers get their meaning, and how a model finds its place.",
+         part("Rules for layers"), doc("docs/models.md", "Rules for layers", title="How the rules work").replace('class="m-text"', 'class="m-text two"'), doc("docs/models.md", "Placement by two points", title="How the placement works"))
+    page("Parts", "Findings", "What a check found in a large model, sorted so that the worst comes first.",
+         part("List of findings"), doc("docs/models.md", "List of findings", title="How the list works").replace('class="m-text"', 'class="m-text two"'))
     page("Parts", "The sheet", "Curvature, cant and speed on one chainage, in COYPU Speed also the map and the vertical alignment. This is the view people should remember COYPU by.",
          part("The sheet", bare=True), doc("docs/principles.md", "Charts and the sheet", title="Rules for the sheet").replace('class="m-text"', 'class="m-text two"'))
     page("Parts", "Maps, changes and results", "People see a change before they make it, and they can check a result after it was calculated.",
@@ -410,9 +419,13 @@ def app_pages():
          picture("BuilderVR", "Panel of COYPU Builder in VR"), doc("docs/apps/builder.md", "VR", title=False))
     page("Apps", "COYPU Launcher", "One of two proposals for the first screen. Which one is built is decided in the project of the Launcher.",
          picture("Launcher", "COYPU Launcher"), doc("docs/apps/launcher.md", title="Rules", drop=("Picture:",)).replace('class="m-text"', 'class="m-text two"'))
-    names = "".join(f"<span>{logo('name/' + k, 44, 'COYPU ' + k.title())}</span>" for k in ("feeder", "karto", "designer", "cadastre"))
+    page("Apps", "COYPU Cadastre", "The arrangement approved for the main screen, with the sources, rules and findings of version 0.7.0. The screen is a proposal.",
+         picture("Cadastre", "COYPU Cadastre with the tree of sources under the map"), doc("docs/apps/cadastre.md", "The screen").replace('class="m-text"', 'class="m-text two"'))
+    page("Apps", "COYPU Cadastre, what changes", "What stays as it is, and what version 0.7.0 does today.",
+         doc("docs/apps/cadastre.md", "What to change in 0.7.0", title="What changes"), doc("docs/apps/cadastre.md", "Keep"))
+    names = "".join(f"<span>{logo('name/' + k, 44, 'COYPU ' + k.title())}</span>" for k in ("feeder", "karto", "designer"))
     words = re.split(r"yet\..*?\n", (ROOT / "docs/apps/other.md").read_text(), maxsplit=1)[1]
-    page("Apps", "Feeder, Karto, Designer and Cadastre", "No screens are drawn for these yet. The rules, values, parts and logos already apply.",
+    page("Apps", "Feeder, Karto and Designer", "No screens are drawn for these yet. The rules, values, parts and logos already apply.",
          f'<div class="m-names wide">{names}</div>', text("", markdown(words)))
 
 
@@ -421,6 +434,8 @@ def handoff_pages():
          doc("docs/handoff.md", "Order of work"), doc("docs/handoff.md", "Done means"))
     page("Implementation", "Files for each toolkit", "Where the shared theme for your app is, how Rust uses it, and what was tested.",
          doc("docs/handoff.md", "Files by toolkit", title=False), doc("docs/handoff.md", "Setting up Rust"), doc("docs/handoff.md", "Tested so far"))
+    page("Implementation", "The first window", "An app opens in a window that fits the screen, also on a small laptop with larger text.",
+         doc("docs/handoff.md", "The first window", title=False))
     page("Implementation", "The same parts in Qt", "Real Qt widgets with the shared theme, to compare with pages @Commands@, @Fields and numbers@ and @States and messages@. A native menu or list may differ a little. What can be typed, what is a warning and what is out of date may not.",
          picture("Qt", "All parts as Qt widgets in the light theme"))
     page("Implementation", "Setting up Qt", "Copy the files, set the theme once, then choose the look of each widget by a property.",
