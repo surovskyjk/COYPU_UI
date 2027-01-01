@@ -186,6 +186,7 @@ def fit_first_window(window, width, height):
     window.winId()  # the system makes the window, so its title bar and edges are known before it is shown
     frame = window.windowHandle().frameMargins()
     room = window.screen().availableGeometry().marginsRemoved(frame)  # without the taskbar and without the frame
+    room.adjust(0, 0, -2, -2)  # at 125 % Windows rounds the edges and the window would end 1 to 2 px under the taskbar
     size = QSize(width, height).boundedTo(room.size())
     window.setMinimumSize(window.minimumSize().boundedTo(size))
     window.resize(size)

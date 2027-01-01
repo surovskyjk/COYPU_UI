@@ -69,7 +69,7 @@ On a screen of 1920 × 1080 with the taskbar of Windows 11, which is 48 px high:
 
 | Toolkit | How |
 |---|---|
-| Qt | `fit_first_window()` in `examples/qt_parts.py`, called before `show()`. A layout has a smallest size of its own, and Qt does not go below it: put tall panels into a `QScrollArea`. |
+| Qt | `fit_first_window()` in `examples/qt_parts.py`, called before `show()`. It leaves 2 px free, because Windows rounds the edges at 125%. A layout has a smallest size of its own, and Qt does not go below it: put tall panels into a `QScrollArea`. |
 | Tauri | `"preventOverflow": true` beside `width` and `height` in `tauri.conf.json`. It counts the taskbar and the title bar. With `{ "width": 32, "height": 64 }` in its place some space stays around the window, in pixels of the screen. Launcher does this. Set `minWidth` and `minHeight` to 900 and 440 at most. |
 | Godot | `DisplayServer.screen_get_usable_rect()` is the usable area. `window_get_size_with_decorations()` minus `window_get_size()` is the title bar with the edges. Both are in pixels of the screen. |
 | Web | The browser has the window. Only the page must work at these sizes. |
@@ -223,4 +223,4 @@ They are in `icons/signs/`, on a grid of 16 px, and each has one colour.
 
 ## Tested so far
 
-The Qt theme in rendered windows, `fit_first_window()` on a simulated screen but not on Windows, the CSS in all combinations of theme and accent, the tooltip of a disabled button in Qt, the Rust file by compiling it, and the Godot theme in Godot 4.4 on Linux in all four themes. **Nothing has been tried inside a real app, in a VR headset or by people outside the project yet.**
+The Qt theme in rendered windows, `fit_first_window()` on Windows 11 at 1920 × 1080 and 125% (before 2 px were taken off for rounding, after that only on a simulated screen), the CSS in all combinations of theme and accent, the tooltip of a disabled button in Qt, the Rust file by compiling it, and the Godot theme in Godot 4.4 on Linux in all four themes. **Nothing has been tried inside a real app, in a VR headset or by people outside the project yet.**
